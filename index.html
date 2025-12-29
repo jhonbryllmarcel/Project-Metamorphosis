@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project: Metamorphosis</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}*::-webkit-scrollbar{display:none}*{-ms-overflow-style:none;scrollbar-width:none}body{font-family:'Inter',sans-serif;background:#000;color:#fff;overflow-x:hidden}html{overflow-x:hidden}.hidden{display:none!important}#landing{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.bg-grid{position:absolute;inset:0;opacity:.1;background-image:linear-gradient(#10b981 1px,transparent 1px),linear-gradient(90deg,#10b981 1px,transparent 1px);background-size:50px 50px}.bg-gradient{position:absolute;inset:0;background:radial-gradient(circle,rgba(16,185,129,.1) 0,rgba(0,0,0,1) 70%)}.landing-content{position:relative;z-index:10;text-align:center;padding:2rem;max-width:1200px;animation:fadeIn 1s ease-out}@keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}.butterfly{margin-bottom:3rem;filter:drop-shadow(0 0 30px rgba(16,185,129,.5));animation:butterflyBounce 3s ease-in-out infinite,butterflyGlow 2s ease-in-out infinite;cursor:pointer;transition:all 0.3s ease}.butterfly:hover{animation:butterflyBounce 1.5s ease-in-out infinite,butterflyGlow 1s ease-in-out infinite}h1{font-size:clamp(3rem,10vw,7rem);font-weight:900;line-height:1;margin-bottom:1.5rem}.gradient-text{background:linear-gradient(to right,#10b981,#059669);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}.subtitle{font-size:clamp(1.5rem,3vw,2rem);color:#d1d5db;margin-bottom:1rem;font-weight:300}.description{font-size:1.125rem;color:#6b7280;margin-bottom:3rem;max-width:600px;margin-left:auto;margin-right:auto}.btn{display:inline-flex;align-items:center;gap:.75rem;padding:1.25rem 4rem;font-size:1.25rem;font-weight:700;color:#fff;background:linear-gradient(to right,#059669,#10b981);border:none;border-radius:.5rem;cursor:pointer;transition:all .3s;box-shadow:0 10px 40px rgba(16,185,129,.4);position:relative;overflow:hidden}.btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,.3);transform:translate(-50%,-50%);transition:width .6s,height .6s}.btn:hover::before{width:300px;height:300px}.btn:hover{transform:scale(1.05);box-shadow:0 15px 50px rgba(16,185,129,.6)}.btn:active{transform:scale(.98)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;max-width:600px;margin:4rem auto 0}.stat{text-align:center}.stat-num{font-size:2.5rem;font-weight:700;color:#10b981;margin-bottom:.5rem}.stat-label{font-size:.875rem;color:#6b7280;text-transform:uppercase;letter-spacing:.05em}#lessons,#lesson-page{min-height:100vh;padding:3rem 1rem}.container{max-width:1400px;margin:0 auto}.back{display:inline-flex;align-items:center;gap:.5rem;color:#9ca3af;background:0 0;border:none;font-size:1rem;cursor:pointer;margin-bottom:2rem;transition:color .3s}.back:hover{color:#10b981}.title{text-align:center;font-size:clamp(2.5rem,6vw,4rem);font-weight:900;margin-bottom:2rem}.progress{max-width:800px;margin:0 auto 3rem}.progress-header{display:flex;justify-content:space-between;margin-bottom:.75rem}.progress-label{color:#9ca3af;font-size:.875rem;font-weight:600;text-transform:uppercase}.progress-count{color:#10b981;font-weight:700;font-size:1.125rem}.progress-bar-bg{height:1rem;background:#1f2937;border-radius:9999px;overflow:hidden;border:1px solid #374151}.progress-bar{height:100%;background:linear-gradient(to right,#059669,#10b981);transition:width .7s}.section-header{text-align:center;margin:4rem auto 3rem;max-width:800px}.section-title{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:800;color:#10b981;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.05em}.section-desc{font-size:1.125rem;color:#9ca3af;line-height:1.6}.section-divider{height:2px;background:linear-gradient(to right,transparent,#10b981,transparent);margin:2rem auto;max-width:600px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-bottom:4rem}.card{position:relative;padding:1.5rem;border-radius:1rem;border:2px solid;transition:all .3s;cursor:pointer;overflow:visible}.card::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(16,185,129,.15) 0%,transparent 70%);opacity:0;transition:opacity .5s;z-index:1;clip-path:inset(50% 50% 50% 50% round 1rem)}.card:hover::after{opacity:1;animation:rotate 4s linear infinite}@keyframes rotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}.card.done{border-color:#10b981;background:linear-gradient(135deg,rgba(16,185,129,.2) 0,rgba(16,185,129,.1) 100%)}.card.done:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(16,185,129,.3)}.card.open{border-color:#374151;background:linear-gradient(135deg,#1f2937 0,#111827 100%)}.card.open:hover{border-color:#10b981;transform:translateY(-4px);box-shadow:0 20px 40px rgba(16,185,129,.3)}.card.lock{border-color:#1f2937;background:rgba(31,41,55,.5);opacity:.4;cursor:not-allowed}.num{position:absolute;top:-1rem;left:-1rem;width:3rem;height:3rem;background:linear-gradient(135deg,#059669,#047857);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.125rem;border:4px solid #000;z-index:20}.status{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center}.status.done{background:#10b981}.status.open{background:#059669}.status.lock{background:#374151}.content{margin-top:2rem;position:relative;z-index:5}.stage{color:#10b981;font-size:.75rem;font-weight:700;text-transform:uppercase;margin-bottom:.5rem}.lesson-title{font-size:1.5rem;font-weight:700;margin-bottom:.75rem}.desc{color:#9ca3af;font-size:.875rem}.lock-msg{margin-top:1rem;padding:.75rem;background:rgba(55,65,81,.5);border-radius:.5rem;border:1px solid #374151;font-size:.75rem;color:#6b7280;font-style:italic;text-align:center}.video{margin:2rem 0;border-radius:1rem;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid #374151}.video-wrap{position:relative;padding-bottom:56.25%;height:0;background:#1f2937;overflow:hidden}.video-wrap video{position:absolute;top:0;left:0;width:100%;height:100%;border:none;outline:none;transition:all 0.3s}.video-blackout{filter:brightness(0) !important;background:#000 !important;pointer-events:none}.video-controls{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.95),rgba(0,0,0,0.7));padding:15px 20px;display:flex;align-items:center;gap:15px;opacity:0;visibility:hidden;transition:opacity 0.2s ease,visibility 0.2s ease;z-index:100;backdrop-filter:blur(10px);pointer-events:none}.video-wrap:hover .video-controls{opacity:1;visibility:visible;pointer-events:auto}.video-btn{background:rgba(16,185,129,0.1);border:2px solid rgba(16,185,129,0.3);color:#10b981;cursor:pointer;padding:8px;font-size:20px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;transition:all 0.3s}.video-btn:hover{background:rgba(16,185,129,0.2);border-color:#10b981;transform:scale(1.1);box-shadow:0 0 20px rgba(16,185,129,0.3)}.video-btn:active{transform:scale(0.95)}.video-time{color:#10b981;font-size:14px;margin-left:auto;font-weight:600;background:rgba(16,185,129,0.1);padding:8px 16px;border-radius:8px;border:1px solid rgba(16,185,129,0.3);font-family:'Inter',monospace;letter-spacing:0.5px}.video-progress{flex-grow:1;height:6px;background:rgba(55,65,81,0.5);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;border:1px solid rgba(16,185,129,0.2);transition:all 0.3s;user-select:none}.video-progress:hover{height:8px;background:rgba(55,65,81,0.7)}.video-progress-filled{height:100%;background:linear-gradient(to right,#059669,#10b981);width:0%;position:relative;transition:none}.video-progress-filled::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:12px;height:12px;background:#10b981;border-radius:50%;box-shadow:0 0 10px rgba(16,185,129,0.8);opacity:0;transition:opacity 0.3s}.video-progress:hover .video-progress-filled::after{opacity:1}.volume-container{display:flex;align-items:center;gap:8px}.volume-slider{width:70px;height:6px;background:rgba(55,65,81,0.5);border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid rgba(16,185,129,0.2);transition:all 0.3s}.volume-slider:hover{height:8px;background:rgba(55,65,81,0.7)}.volume-level{height:100%;background:linear-gradient(to right,#059669,#10b981);width:100%;transition:width 0.1s;position:relative}.fullscreen-btn{display:flex;align-items:center;justify-content:center}.actions{display:flex;justify-content:center;gap:1rem;margin:2rem 0}.btn-complete{padding:1rem 3rem;font-size:1.125rem;font-weight:700;color:#fff;background:linear-gradient(to right,#059669,#10b981);border:none;border-radius:.75rem;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:.75rem;position:relative;overflow:hidden}.btn-complete::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:left .5s}.btn-complete:hover::before{left:100%}.btn-complete:hover:not(:disabled){transform:scale(1.05) rotate(-1deg);box-shadow:0 10px 30px rgba(16,185,129,.5)}.btn-complete:active:not(:disabled){transform:scale(.95)}.btn-complete:disabled{opacity:.5;cursor:not-allowed}.btn-done{padding:1rem 3rem;font-size:1.125rem;font-weight:700;color:#10b981;background:rgba(16,185,129,.2);border:2px solid #10b981;border-radius:.75rem;display:inline-flex;align-items:center;gap:.75rem}.next{padding:2rem;background:linear-gradient(135deg,#1f2937 0,#111827 100%);border-radius:1rem;border:2px solid rgba(16,185,129,.3);cursor:pointer;transition:all .3s;margin-top:2rem}.next:hover{border-color:#10b981}.next-content{display:flex;align-items:center;justify-content:space-between;gap:2rem}.next-label{color:#10b981;font-size:.875rem;font-weight:700;text-transform:uppercase;margin-bottom:.5rem}.next-title{font-size:1.5rem;font-weight:700;margin-bottom:.5rem}.next-desc{color:#9ca3af}.next-icon{width:4rem;height:4rem;background:#059669;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s}.next:hover .next-icon{transform:scale(1.1)}.watch-progress{margin:1rem 0;padding:1rem;background:rgba(31,41,55,.8);border-radius:.75rem;border:1px solid #374151}.watch-bar-bg{height:.5rem;background:#1f2937;border-radius:9999px;overflow:hidden;margin-top:.5rem}.watch-bar{height:100%;background:linear-gradient(to right,#059669,#10b981);transition:width .3s}.watch-text{font-size:.875rem;color:#9ca3af;text-align:center}.certificate{max-width:800px;margin:2rem auto;padding:3rem;background:linear-gradient(135deg,#1f2937 0,#111827 100%);border-radius:1rem;border:3px solid #10b981;box-shadow:0 20px 60px rgba(16,185,129,.3);position:relative;overflow:hidden}.cert-bg{position:absolute;inset:0;opacity:.05;background-image:linear-gradient(#10b981 1px,transparent 1px),linear-gradient(90deg,#10b981 1px,transparent 1px);background-size:30px 30px}.cert-content{position:relative;z-index:10;text-align:center}.cert-badge{width:5rem;height:5rem;background:linear-gradient(135deg,#059669,#047857);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:2rem;box-shadow:0 0 30px rgba(16,185,129,.5)}.cert-title{font-size:2.5rem;font-weight:900;color:#10b981;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.1em}.cert-subtitle{font-size:1.25rem;color:#d1d5db;margin-bottom:2rem}.cert-name{font-size:1.5rem;font-weight:700;color:#fff;margin:1.5rem 0;padding:.75rem;background:rgba(16,185,129,.1);border-radius:.5rem}.cert-id{font-size:.875rem;color:#6b7280;margin-top:1.5rem;font-family:monospace}.cert-date{color:#9ca3af;margin-top:.5rem}.cert-actions{margin-top:2rem;display:flex;gap:1rem;justify-content:center}.unlock-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:1000;animation:fadeIn .3s}.unlock-content{text-align:center}.unlock-icon{width:6rem;height:6rem;background:linear-gradient(135deg,#059669,#047857);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;box-shadow:0 0 40px rgba(16,185,129,.5);animation:bounce .5s}@keyframes bounce{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}.unlock-title{font-size:2.5rem;color:#10b981;margin-bottom:1rem;font-weight:700}.unlock-desc{font-size:1.25rem;color:#d1d5db}@media (max-width:768px){.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.next-content{flex-direction:column;text-align:center}.certificate{padding:2rem}}
+video::-webkit-media-controls-download-button {
+    display: none !important;
+}
+video::-webkit-media-controls-fullscreen-button {
+    display: none !important;
+}
+video::-webkit-media-controls {
+    display: none !important;
+}
+
+.recording-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #000;
+    border: 3px solid #ef4444;
+    border-radius: 10px;
+    padding: 40px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    z-index: 999999;
+    box-shadow: 0 0 50px rgba(239, 68, 68, 0.5);
+    animation: popupAppear 0.3s ease-out;
+    display: none;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.recording-popup h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ef4444;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+    line-height: 1.2;
+}
+
+.recording-popup .warning-icon {
+    font-size: 4rem;
+    color: #ef4444;
+    margin-bottom: 25px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.recording-popup .popup-content {
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    text-align: left;
+}
+
+.recording-popup .popup-content p {
+    margin-bottom: 15px;
+}
+
+.recording-popup .popup-content ul {
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+
+.recording-popup .popup-content li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 10px;
+}
+
+.recording-popup .popup-content li:before {
+    content: "•";
+    color: #ef4444;
+    position: absolute;
+    left: -15px;
+}
+
+.recording-popup .popup-footer {
+    color: #fbbf24;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #374151;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.refresh-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 30px;
+    background: linear-gradient(to right, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.refresh-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(239, 68, 68, 0.4);
+}
+
+.refresh-btn:active {
+    transform: scale(0.98);
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 999998;
+    display: none;
+}
+
+.video-blackout {
+    filter: brightness(0) !important;
+    pointer-events: none !important;
+}
+
+body.popup-active {
+    overflow: hidden !important;
+}
+
+body.popup-active *:not(.recording-popup):not(.popup-overlay):not(.recording-popup *) {
+    pointer-events: none !important;
+}
+
+.recording-popup * {
+    pointer-events: auto !important;
+}
+
+.detection-count {
+    color: #ef4444;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 5px;
+    border: 1px solid #ef4444;
+}
+
+* {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+* {
+    -webkit-user-drag: none;
+    -moz-user-drag: none;
+    user-drag: none;
+}
+
+img, video {
+    pointer-events: none;
+    -webkit-user-drag: none;
+    -moz-user-drag: none;
+    user-drag: none;
+}
+
+input, textarea {
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+body {
+    -webkit-touch-callout: none;
+}
+
+/* ========== COHESIVE ACCESS GATE STYLES ========== */
+.access-gate {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2rem 1rem;
+}
+
+.access-gate.hidden {
+    display: none;
+}
+
+/* Same grid pattern as main site */
+.gate-bg-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    background-image: 
+        linear-gradient(#10b981 1px, transparent 1px),
+        linear-gradient(90deg, #10b981 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Same gradient as main site */
+.gate-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, rgba(0, 0, 0, 1) 70%);
+}
+
+.gate-container {
+    position: relative;
+    z-index: 10;
+    max-width: 650px;
+    width: 92%;
+    padding: 2.5rem 2.5rem 3.5rem;
+    text-align: center;
+    animation: fadeIn 1s ease-out;
+    max-height: 85vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Butterfly SVG for access gate - matching main site */
+.gate-butterfly {
+    margin: 0 auto 2rem;
+    animation: 
+        butterflyBounce 3s ease-in-out infinite,
+        butterflyGlow 2s ease-in-out infinite;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.gate-butterfly:hover {
+    animation: 
+        butterflyBounce 1.5s ease-in-out infinite,
+        butterflyGlow 1s ease-in-out infinite;
+}
+
+@keyframes butterflyFloat {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg); 
+    }
+    25% { 
+        transform: translateY(-20px) rotate(5deg); 
+    }
+    50% { 
+        transform: translateY(-10px) rotate(0deg); 
+    }
+    75% { 
+        transform: translateY(-20px) rotate(-5deg); 
+    }
+}
+
+@keyframes butterflyBounce {
+    0%, 100% { 
+        transform: translateY(0) scale(1); 
+    }
+    25% {
+        transform: translateY(-15px) scale(1.05) rotate(3deg);
+    }
+    50% { 
+        transform: translateY(-25px) scale(1.08) rotate(-3deg); 
+    }
+    75% {
+        transform: translateY(-15px) scale(1.05) rotate(3deg);
+    }
+}
+
+@keyframes butterflyGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 30px rgba(16, 185, 129, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 45px rgba(16, 185, 129, 0.8));
+    }
+}
+
+.gate-title {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(2.25rem, 7vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.gate-title-line1 {
+    display: block;
+    color: #fff;
+}
+
+.gate-title-line2 {
+    display: block;
+    background: linear-gradient(to right, #10b981, #059669);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+.gate-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    text-align: center;
+    color: #d1d5db;
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+    flex-shrink: 0;
+}
+
+.gate-description {
+    font-size: 1.125rem;
+    color: #6b7280;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6;
+    flex-shrink: 0;
+}
+
+.gate-form {
+    margin-bottom: 1.5rem;
+    flex-shrink: 0;
+}
+
+.gate-input-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.gate-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #10b981;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+}
+
+.gate-input {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.125rem;
+    font-family: 'Inter', monospace;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(31, 41, 55, 0.8);
+    border: 2px solid #374151;
+    border-radius: 0.5rem;
+    outline: none;
+    transition: all 0.3s ease;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.gate-input:focus {
+    border-color: #10b981;
+    background: rgba(31, 41, 55, 1);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.gate-input::placeholder {
+    color: #6b7280;
+    text-transform: none;
+    letter-spacing: normal;
+    font-weight: 400;
+}
+
+.gate-error {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 0.5rem;
+    color: #fca5a5;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    animation: errorShake 0.5s ease-in-out;
+}
+
+.gate-error.show {
+    display: block;
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.gate-success {
+    display: none;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 0.5rem;
+    color: #6ee7b7;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: center;
+    animation: successPulse 0.5s ease-in-out;
+}
+
+.gate-success.show {
+    display: block;
+}
+
+@keyframes successPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Button matching main site style */
+.gate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.25rem 4rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    background: linear-gradient(to right, #059669, #10b981);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 10px 40px rgba(16, 185, 129, 0.4);
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.gate-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.gate-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.gate-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 50px rgba(16, 185, 129, 0.6);
+}
+
+.gate-btn:active {
+    transform: scale(0.98);
+}
+
+.gate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Stats section matching main site */
+.gate-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 600px;
+    margin: 2rem auto 0;
+    flex-shrink: 0;
+}
+
+.gate-stat {
+    text-align: center;
+}
+
+.gate-stat-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #10b981;
+    margin-bottom: 0.5rem;
+}
+
+.gate-stat-label {
+    font-size: 0.75rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.gate-info {
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    padding-top: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-top: 1px solid #374151;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.gate-info-text {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin-bottom: 0.5rem;
+}
+
+.gate-info-highlight {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.gate-attempts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.75rem 1.25rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    color: #fca5a5;
+    font-weight: 600;
+}
+
+.content-locked {
+    filter: blur(10px);
+    pointer-events: none;
+    user-select: none;
+}
+
+.gate-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.gate-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    margin-left: -12px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .access-gate {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .gate-container {
+        padding: 1.5rem 1.5rem 3rem;
+        max-height: 90vh;
+        width: 95%;
+    }
+    
+    .gate-butterfly {
+        margin: 0 auto 1.5rem;
+        width: 140px;
+        height: 140px;
+    }
+    
+    .gate-title {
+        font-size: clamp(1.75rem, 5.5vw, 2.25rem);
+        margin-bottom: 0.75rem;
+    }
+    
+    .gate-subtitle {
+        font-size: clamp(1.1rem, 2vw, 1.25rem);
+        margin-bottom: 0.5rem;
+    }
+    
+    .gate-description {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .gate-stats {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin: 1.5rem auto 0;
+    }
+    
+    .gate-stat-num {
+        font-size: 1.75rem;
+    }
+    
+    .gate-btn {
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+    }
+    
+    .gate-info {
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+        padding-top: 1rem;
+        padding-bottom: 0.5rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== COHESIVE ACCESS GATE HTML ========== -->
+<div class="access-gate" id="access-gate">
+    <div class="gate-bg-grid"></div>
+    <div class="gate-gradient"></div>
+    
+    <div class="gate-container">
+        <!-- Butterfly matching main site -->
+        <svg class="gate-butterfly" width="160" height="160" viewBox="0 0 240 240">
+            <defs>
+                <linearGradient id="gateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#047857" stop-opacity="0.9"/>
+                </linearGradient>
+            </defs>
+            <path d="M 120,120 Q 70,60 40,90 Q 50,130 120,110 Z" fill="url(#gateGrad)" opacity="0.85"/>
+            <path d="M 120,120 Q 60,140 45,170 Q 70,190 120,150 Z" fill="url(#gateGrad)" opacity="0.75"/>
+            <path d="M 120,120 Q 170,60 200,90 Q 190,130 120,110 Z" fill="url(#gateGrad)" opacity="0.85"/>
+            <path d="M 120,120 Q 180,140 195,170 Q 170,190 120,150 Z" fill="url(#gateGrad)" opacity="0.75"/>
+            <ellipse cx="120" cy="120" rx="10" ry="50" fill="#10b981"/>
+            <circle cx="120" cy="85" r="15" fill="#10b981"/>
+            <path d="M 120,85 Q 105,60 100,45" stroke="#10b981" stroke-width="3" fill="none"/>
+            <circle cx="100" cy="45" r="4" fill="#10b981"/>
+            <path d="M 120,85 Q 135,60 140,45" stroke="#10b981" stroke-width="3" fill="none"/>
+            <circle cx="140" cy="45" r="4" fill="#10b981"/>
+            <circle cx="80" cy="100" r="8" fill="#047857" opacity="0.6"/>
+            <circle cx="160" cy="100" r="8" fill="#047857" opacity="0.6"/>
+        </svg>
+        
+        <h1 class="gate-title">
+            <span class="gate-title-line1">PROJECT:</span>
+            <span class="gate-title-line2">METAMORPHOSIS</span>
+        </h1>
+        
+        <p class="gate-subtitle">Transformation through discipline.</p>
+        
+        <p class="gate-description">
+            Enter your access key to begin your journey. Only initiated traders may proceed.
+        </p>
+        
+        <form class="gate-form" id="gate-form">
+            <div class="gate-input-group">
+                <label class="gate-label" for="access-key-input">Access Key</label>
+                <input 
+                    type="text" 
+                    id="access-key-input" 
+                    class="gate-input"
+                    placeholder="Enter your key..."
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="50"
+                >
+            </div>
+            
+            <div class="gate-error" id="gate-error">
+                ❌ Invalid access key. Please try again.
+            </div>
+            
+            <div class="gate-success" id="gate-success">
+                ✅ Access granted! Initiating metamorphosis...
+            </div>
+            
+            <button type="submit" class="gate-btn" id="gate-btn">
+                GET STARTED
+            </button>
+        </form>
+        
+        <div class="gate-stats">
+            <div class="gate-stat">
+                <div class="gate-stat-num">15</div>
+                <div class="gate-stat-label">Lessons</div>
+            </div>
+            <div class="gate-stat">
+                <div class="gate-stat-num">Sequential</div>
+                <div class="gate-stat-label">Progression</div>
+            </div>
+            <div class="gate-stat">
+                <div class="gate-stat-num">Master</div>
+                <div class="gate-stat-label">Trading</div>
+            </div>
+        </div>
+        
+        <div class="gate-info">
+            <p class="gate-info-text">
+                <span class="gate-info-highlight">🦋 Access keys provided to enrolled traders only</span>
+            </p>
+            <div class="gate-attempts" id="gate-attempts" style="display: none;">
+                ⚠️ <span id="attempts-count">3</span> attempts remaining
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MAIN CONTENT (LOCKED UNTIL ACCESS GRANTED) ========== -->
+<div id="main-content" class="content-locked">
+
+<div id="landing">
+<div class="bg-grid"></div>
+<div class="bg-gradient"></div>
+<div class="landing-content">
+<svg class="butterfly" width="240" height="240" viewBox="0 0 240 240"><defs><linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.9"/><stop offset="100%" stop-color="#047857" stop-opacity="0.9"/></linearGradient></defs><path d="M 120,120 Q 70,60 40,90 Q 50,130 120,110 Z" fill="url(#g)" opacity="0.85"/><path d="M 120,120 Q 60,140 45,170 Q 70,190 120,150 Z" fill="url(#g)" opacity="0.75"/><path d="M 120,120 Q 170,60 200,90 Q 190,130 120,110 Z" fill="url(#g)" opacity="0.85"/><path d="M 120,120 Q 180,140 195,170 Q 170,190 120,150 Z" fill="url(#g)" opacity="0.75"/><ellipse cx="120" cy="120" rx="10" ry="50" fill="#10b981"/><circle cx="120" cy="85" r="15" fill="#10b981"/><path d="M 120,85 Q 105,60 100,45" stroke="#10b981" stroke-width="3" fill="none"/><circle cx="100" cy="45" r="4" fill="#10b981"/><path d="M 120,85 Q 135,60 140,45" stroke="#10b981" stroke-width="3" fill="none"/><circle cx="140" cy="45" r="4" fill="#10b981"/><circle cx="80" cy="100" r="8" fill="#047857" opacity="0.6"/><circle cx="160" cy="100" r="8" fill="#047857" opacity="0.6"/></svg>
+<h1>PROJECT:<br><span class="gradient-text">METAMORPHOSIS</span></h1>
+<p class="subtitle">Transformation through discipline.</p>
+<p class="description">Master the art of trading through structured learning. Each lesson unlocks the next stage of your evolution.</p>
+<button class="btn" onclick="showLessons()">GET STARTED</button>
+<div class="stats">
+<div class="stat"><div class="stat-num">Sequential</div><div class="stat-label">Progression</div></div>
+<div class="stat"><div class="stat-num">Master</div><div class="stat-label">Trading</div></div>
+</div>
+</div>
+</div>
+
+<div id="lessons" class="hidden">
+<div class="container">
+<button class="back" onclick="showLanding()">← Back to Home</button>
+<h2 class="title gradient-text">YOUR TRANSFORMATION</h2>
+<div class="progress">
+<div class="progress-header">
+<span class="progress-label">Progress</span>
+<span class="progress-count">Stage <span id="count">0</span> of 16</span>
+</div>
+<div class="progress-bar-bg"><div class="progress-bar" id="bar"></div></div>
+</div>
+
+<!-- Core Market Foundations Section -->
+<div class="section-header">
+<h3 class="section-title">Metamorphosis: Core Market Foundations</h3>
+<p class="section-desc">Master the fundamental principles and mechanics of trading. Build your foundation.</p>
+<div class="section-divider"></div>
+</div>
+<div class="grid" id="grid-cmf"></div>
+
+<!-- Advanced Trading Framework Section -->
+<div class="section-header">
+<h3 class="section-title">Metamorphosis: Advanced Trading Framework</h3>
+<p class="section-desc">Elevate your skills with advanced concepts and strategies. Complete your transformation.</p>
+<div class="section-divider"></div>
+</div>
+<div class="grid" id="grid-atf"></div>
+
+</div>
+</div>
+
+<div id="lesson-page" class="hidden">
+<div class="container">
+<button class="back" onclick="showLessons()">← Back to All Lessons</button>
+<div id="lesson-content"></div>
+</div>
+</div>
+
+</div>
+
+<!-- Screen Recording Popup -->
+<div class="popup-overlay" id="popup-overlay"></div>
+<div class="recording-popup" id="recording-popup">
+    <div class="warning-icon">⚠️</div>
+    <h2>SCREEN CAPTURE DETECTED</h2>
+    <div class="popup-content">
+        <p><strong>Protected content cannot be captured.</strong></p>
+        <p>Screen recording or screenshot attempt has been detected.</p>
+        <p><strong>To continue:</strong></p>
+        <ul>
+            <li>Close all screen recording applications</li>
+            <li>Do not use screenshot tools (Print Screen)</li>
+            <li>Refresh this page</li>
+        </ul>
+    </div>
+    
+    <div class="detection-count" id="detection-count">
+        Detection #<span id="detection-number">1</span> - Multiple violations detected
+    </div>
+    
+    <div class="popup-footer">
+        ⚠️ You must refresh the page to continue
+    </div>
+    
+    <button class="refresh-btn" onclick="forceRefresh()">🔄 Refresh Page Now</button>
+</div>
+
+<script>
+// ========== ACCESS KEY CONFIGURATION ==========
+const ACCESS_CONFIG = {
+    validKeys: [
+        'METAMORPH2025',
+        'TRADER-INIT-001',
+        'DEMO-ACCESS',
+        'BOOTCAMP-ALPHA'
+    ],
+    
+    oneTimeKeys: [
+        'OTP-FIRST-100',
+        'EARLY-BIRD-2025',
+        'SPECIAL-INVITE-001'
+    ],
+    
+    maxAttempts: 5,
+    lockoutDuration: 30,
+    persistSession: false,
+    
+    storageKeys: {
+        accessGranted: 'metamorph_access_granted',
+        usedKeys: 'metamorph_used_keys',
+        failedAttempts: 'metamorph_failed_attempts',
+        lockoutUntil: 'metamorph_lockout_until'
+    }
+};
+
+// ========== ACCESS GATE LOGIC ==========
+class AccessGate {
+    constructor(config) {
+        this.config = config;
+        this.gateElement = document.getElementById('access-gate');
+        this.formElement = document.getElementById('gate-form');
+        this.inputElement = document.getElementById('access-key-input');
+        this.btnElement = document.getElementById('gate-btn');
+        this.errorElement = document.getElementById('gate-error');
+        this.successElement = document.getElementById('gate-success');
+        this.attemptsElement = document.getElementById('gate-attempts');
+        this.attemptsCountElement = document.getElementById('attempts-count');
+        this.mainContent = document.getElementById('main-content');
+        
+        this.init();
+    }
+    
+    init() {
+        console.log('🔐 Access Gate initialized - Project: Metamorphosis');
+        
+        if (this.hasAccess()) {
+            console.log('✅ User has valid access');
+            this.grantAccess();
+            return;
+        }
+        
+        if (this.isLockedOut()) {
+            const remainingTime = this.getLockoutRemainingTime();
+            console.log(`🔒 User is locked out for ${remainingTime} more minutes`);
+            this.showLockoutMessage(remainingTime);
+            return;
+        }
+        
+        this.showGate();
+        this.updateAttemptsDisplay();
+        
+        this.formElement.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.verifyKey();
+        });
+        
+        setTimeout(() => {
+            this.inputElement.focus();
+        }, 500);
+        
+        this.inputElement.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !this.btnElement.disabled) {
+                this.verifyKey();
+            }
+        });
+    }
+    
+    hasAccess() {
+        if (!this.config.persistSession) return false;
+        const stored = localStorage.getItem(this.config.storageKeys.accessGranted);
+        return stored === 'true';
+    }
+    
+    isLockedOut() {
+        if (this.config.maxAttempts === 0) return false;
+        const lockoutUntil = localStorage.getItem(this.config.storageKeys.lockoutUntil);
+        if (!lockoutUntil) return false;
+        const now = Date.now();
+        const lockoutTime = parseInt(lockoutUntil);
+        if (now < lockoutTime) {
+            return true;
+        } else {
+            localStorage.removeItem(this.config.storageKeys.lockoutUntil);
+            localStorage.removeItem(this.config.storageKeys.failedAttempts);
+            return false;
+        }
+    }
+    
+    getLockoutRemainingTime() {
+        const lockoutUntil = localStorage.getItem(this.config.storageKeys.lockoutUntil);
+        if (!lockoutUntil) return 0;
+        const now = Date.now();
+        const lockoutTime = parseInt(lockoutUntil);
+        const remainingMs = lockoutTime - now;
+        return Math.ceil(remainingMs / 1000 / 60);
+    }
+    
+    showLockoutMessage(minutes) {
+        this.inputElement.disabled = true;
+        this.btnElement.disabled = true;
+        this.errorElement.textContent = `🔒 Too many failed attempts. Locked out for ${minutes} more minutes.`;
+        this.errorElement.classList.add('show');
+        const checkInterval = setInterval(() => {
+            if (!this.isLockedOut()) {
+                clearInterval(checkInterval);
+                location.reload();
+            }
+        }, 60000);
+    }
+    
+    getFailedAttempts() {
+        const stored = localStorage.getItem(this.config.storageKeys.failedAttempts);
+        return stored ? parseInt(stored) : 0;
+    }
+    
+    incrementFailedAttempts() {
+        if (this.config.maxAttempts === 0) return;
+        const current = this.getFailedAttempts();
+        const newCount = current + 1;
+        localStorage.setItem(this.config.storageKeys.failedAttempts, newCount.toString());
+        if (newCount >= this.config.maxAttempts) {
+            const lockoutUntil = Date.now() + (this.config.lockoutDuration * 60 * 1000);
+            localStorage.setItem(this.config.storageKeys.lockoutUntil, lockoutUntil.toString());
+            console.log(`🔒 User locked out until ${new Date(lockoutUntil).toLocaleTimeString()}`);
+            this.showLockoutMessage(this.config.lockoutDuration);
+        } else {
+            this.updateAttemptsDisplay();
+        }
+    }
+    
+    updateAttemptsDisplay() {
+        if (this.config.maxAttempts === 0) {
+            this.attemptsElement.style.display = 'none';
+            return;
+        }
+        const failed = this.getFailedAttempts();
+        const remaining = this.config.maxAttempts - failed;
+        if (failed > 0) {
+            this.attemptsElement.style.display = 'inline-flex';
+            this.attemptsCountElement.textContent = remaining;
+        } else {
+            this.attemptsElement.style.display = 'none';
+        }
+    }
+    
+    isKeyUsed(key) {
+        const usedKeys = JSON.parse(localStorage.getItem(this.config.storageKeys.usedKeys) || '[]');
+        return usedKeys.includes(key);
+    }
+    
+    markKeyAsUsed(key) {
+        const usedKeys = JSON.parse(localStorage.getItem(this.config.storageKeys.usedKeys) || '[]');
+        if (!usedKeys.includes(key)) {
+            usedKeys.push(key);
+            localStorage.setItem(this.config.storageKeys.usedKeys, JSON.stringify(usedKeys));
+        }
+    }
+    
+    verifyKey() {
+        const enteredKey = this.inputElement.value.trim().toUpperCase();
+        if (!enteredKey) {
+            this.showError('Please enter an access key.');
+            return;
+        }
+        this.btnElement.classList.add('loading');
+        this.btnElement.disabled = true;
+        this.inputElement.disabled = true;
+        setTimeout(() => {
+            const isValid = this.validateKey(enteredKey);
+            if (isValid) {
+                this.onValidKey(enteredKey);
+            } else {
+                this.onInvalidKey();
+            }
+            this.btnElement.classList.remove('loading');
+            this.btnElement.disabled = false;
+            this.inputElement.disabled = false;
+        }, 800);
+    }
+    
+    validateKey(key) {
+        if (this.config.validKeys.includes(key)) {
+            return true;
+        }
+        if (this.config.oneTimeKeys.includes(key)) {
+            if (this.isKeyUsed(key)) {
+                this.showError('This one-time access key has already been used.');
+                return false;
+            }
+            return true;
+        }
+        return false;
+    }
+    
+    onValidKey(key) {
+        console.log('✅ Valid access key entered');
+        if (this.config.oneTimeKeys.includes(key)) {
+            this.markKeyAsUsed(key);
+            console.log('🔐 One-time key marked as used');
+        }
+        localStorage.removeItem(this.config.storageKeys.failedAttempts);
+        if (this.config.persistSession) {
+            localStorage.setItem(this.config.storageKeys.accessGranted, 'true');
+        }
+        this.showSuccess();
+        setTimeout(() => {
+            this.grantAccess();
+        }, 1500);
+    }
+    
+    onInvalidKey() {
+        console.log('❌ Invalid access key');
+        this.incrementFailedAttempts();
+        if (!this.isLockedOut()) {
+            this.showError('Invalid access key. Please try again.');
+            this.inputElement.value = '';
+            setTimeout(() => {
+                this.inputElement.focus();
+            }, 100);
+        }
+    }
+    
+    showError(message) {
+        this.successElement.classList.remove('show');
+        this.errorElement.textContent = `❌ ${message}`;
+        this.errorElement.classList.add('show');
+        setTimeout(() => {
+            this.errorElement.classList.remove('show');
+        }, 3000);
+    }
+    
+    showSuccess() {
+        this.errorElement.classList.remove('show');
+        this.successElement.classList.add('show');
+    }
+    
+    showGate() {
+        this.gateElement.classList.remove('hidden');
+        if (this.mainContent) {
+            this.mainContent.classList.add('content-locked');
+        }
+    }
+    
+    grantAccess() {
+        console.log('🦋 Access granted - initiating metamorphosis');
+        this.gateElement.style.opacity = '0';
+        this.gateElement.style.transition = 'opacity 0.5s ease-out';
+        setTimeout(() => {
+            this.gateElement.classList.add('hidden');
+            if (this.mainContent) {
+                this.mainContent.classList.remove('content-locked');
+            }
+            initBootcamp();
+        }, 500);
+    }
+}
+
+// ========== ORIGINAL BOOTCAMP CODE (unchanged) ==========
+// ========== LESSON DATA ==========
+const L = [
+    // Core Market Foundations (0-10)
+    {id: 0, title: 'Very random', desc: 'Introduction to the fundamentals of trading', video: 'Lesson 0 - What is Trading.mp4', stage: 'Foundation', duration: 600, section: 'cmf'},
+    {id: 1, title: 'Where to trade?', desc: 'Discovering platforms and markets', video: 'Lesson 1 - Where to Trade.mp4', stage: 'Exploration', duration: 480, section: 'cmf'},
+    {id: 2, title: 'Trading Terminologies', desc: 'Master the language of trading', video: 'Lesson 2 - Trading Terminologies.mp4', stage: 'Knowledge', duration: 720, section: 'cmf'},
+    {id: 3, title: 'Trading Sessions', desc: 'Understanding market timing', video: 'Lesson 3 - Trading Sessions.mp4', stage: 'Timing', duration: 540, section: 'cmf'},
+    {id: 4, title: 'Macro Time Sessions', desc: 'Deep dive into macro sessions', video: 'Lesson 4 - Macro Time Sessions.mp4', stage: 'Analysis', duration: 660, section: 'cmf'},
+    {id: 5, title: 'Economic Calendar', desc: 'Navigate economic events', video: 'Lesson 5 - Economic Calendar.mp4', stage: 'Awareness', duration: 600, section: 'cmf'},
+    {id: 6, title: 'Liquidity', desc: 'Understanding liquidity dynamics', video: 'Lesson 6 - Liquidity.mp4', stage: 'Insight', duration: 780, section: 'cmf'},
+    {id: 7, title: 'Liquidity Sweep', desc: 'Advanced liquidity concepts', video: 'Lesson 7 - Liquidity Sweep.mp4', stage: 'Strategy', duration: 720, section: 'cmf'},
+    {id: 8, title: '9:30 Market Anticipation', desc: 'Master opening strategies', video: 'Lesson 8.2 - 9 30 Market Anticipation.mp4', stage: 'Execution', duration: 900, section: 'cmf'},
+    {id: 9, title: 'Silver Bullet', desc: 'High probability trading setup', video: 'Lesson 9 - Silver Bullet.mp4', stage: 'Precision', duration: 840, section: 'cmf'},
+    {id: 10, title: 'Judas Swing', desc: 'Understanding false breakouts', video: 'Lesson 10 - Judas Swing.mp4', stage: 'Deception', duration: 780, section: 'cmf'},
+    
+    // Advanced Trading Framework (11-15)
+    {id: 11, title: 'Fair Value Gap', desc: 'Identify and trade FVG patterns', video: 'Lesson 11 - Fair Value Gap.mp4', stage: 'Advanced Pattern', duration: 720, section: 'atf'},
+    {id: 12, title: 'NWOG', desc: 'New Week Opening Gap strategy', video: 'Lesson 12 - NWOG.mp4', stage: 'Gap Trading', duration: 660, section: 'atf'},
+    {id: 13, title: 'Volume Imbalance', desc: 'Understanding volume dynamics', video: 'Lesson 13 - Volume Imbalance.mp4', stage: 'Market Structure', duration: 780, section: 'atf'},
+    {id: 14, title: 'TGIF', desc: 'Thank God It\'s Friday framework', video: 'Lesson 14 - TGIF.mp4', stage: 'Weekly Strategy', duration: 720, section: 'atf'},
+    {id: 15, title: 'The Metamorphosis', desc: 'Complete your transformation', video: 'Lesson 15 - The Metamorphosis.mp4', stage: 'Final Integration', duration: 900, section: 'atf'}
+];
+
+let done = [];
+let cur = null;
+let videoElement = null;
+let watchTime = 0;
+let watchTimer = null;
+let isVideoPlaying = false;
+let requiredWatchTime = 0;
+let popupIsShowing = false;
+let detectionInterval = null;
+let detectionCount = 0;
+let keydownListenerActive = false;
+let windowsKeyPressed = false;
+let gKeyPressed = false;
+let keySequence = [];
+let focusLostTime = 0;
+
+function load() {
+    const s = localStorage.getItem('progress');
+    if (s) done = JSON.parse(s);
+    update();
+}
+
+function save() {
+    localStorage.setItem('progress', JSON.stringify(done));
+    update();
+}
+
+function update() {
+    const c = done.length;
+    document.getElementById('count').textContent = c;
+    document.getElementById('bar').style.width = (c / L.length * 100) + '%';
+}
+
+function isOpen(i) {
+    return i === 0 || done.includes(i - 1);
+}
+
+function showLanding() {
+    stopDetection();
+    document.getElementById('landing').classList.remove('hidden');
+    document.getElementById('lessons').classList.add('hidden');
+    document.getElementById('lesson-page').classList.add('hidden');
+}
+
+function showLessons() {
+    stopDetection();
+    document.getElementById('landing').classList.add('hidden');
+    document.getElementById('lessons').classList.remove('hidden');
+    document.getElementById('lesson-page').classList.add('hidden');
+    renderGrid();
+}
+
+function showLesson(i) {
+    if (!isOpen(i)) return;
+    cur = L.find(l => l.id === i);
+    document.getElementById('landing').classList.add('hidden');
+    document.getElementById('lessons').classList.add('hidden');
+    document.getElementById('lesson-page').classList.remove('hidden');
+    renderLesson();
+}
+
+function renderGrid() {
+    // Render Core Market Foundations
+    const cmfLessons = L.filter(l => l.section === 'cmf');
+    document.getElementById('grid-cmf').innerHTML = cmfLessons.map(l => {
+        const open = isOpen(l.id);
+        const d = done.includes(l.id);
+        const st = d ? 'done' : open ? 'open' : 'lock';
+        return `<div class="card ${st}" onclick="${open ? `showLesson(${l.id})` : ''}">
+            <div class="num">${l.id}</div>
+            <div class="status ${st}">${d ? '✓' : open ? '▶' : '🔒'}</div>
+            <div class="content">
+                <div class="stage">${l.stage}</div>
+                <h3 class="lesson-title">${l.title}</h3>
+                <p class="desc">${l.desc}</p>
+            </div>
+            ${!open ? `<div class="lock-msg">Complete Lesson ${l.id - 1} to unlock</div>` : ''}
+        </div>`;
+    }).join('');
+    
+    // Render Advanced Trading Framework
+    const atfLessons = L.filter(l => l.section === 'atf');
+    document.getElementById('grid-atf').innerHTML = atfLessons.map(l => {
+        const open = isOpen(l.id);
+        const d = done.includes(l.id);
+        const st = d ? 'done' : open ? 'open' : 'lock';
+        return `<div class="card ${st}" onclick="${open ? `showLesson(${l.id})` : ''}">
+            <div class="num">${l.id}</div>
+            <div class="status ${st}">${d ? '✓' : open ? '▶' : '🔒'}</div>
+            <div class="content">
+                <div class="stage">${l.stage}</div>
+                <h3 class="lesson-title">${l.title}</h3>
+                <p class="desc">${l.desc}</p>
+            </div>
+            ${!open ? `<div class="lock-msg">Complete Lesson ${l.id - 1} to unlock</div>` : ''}
+        </div>`;
+    }).join('');
+}
+
+function formatTime(seconds) {
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
+function createVideoPlayer(videoSrc) {
+    return `
+    <div class="video">
+        <div class="video-wrap">
+            <video id="lesson-video" preload="metadata" controlsList="nodownload nofullscreen" disablePictureInPicture oncontextmenu="return false;">
+                <source src="${videoSrc}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-controls">
+                <button class="video-btn" id="rewind-btn" title="Rewind 10s">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 4V1L6 5l4 4V6c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4H4c0 3.3 2.7 6 6 6s6-2.7 6-6-2.7-6-6-6z"/>
+                        <text x="7" y="13" font-size="8" fill="currentColor" font-weight="bold">10</text>
+                    </svg>
+                </button>
+                <button class="video-btn" id="play-pause">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path class="play-icon" d="M5 3l12 7-12 7V3z"/>
+                        <path class="pause-icon" d="M6 3h3v14H6V3zm5 0h3v14h-3V3z" style="display:none;"/>
+                    </svg>
+                </button>
+                <button class="video-btn" id="forward-btn" title="Forward 10s">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 4V1l4 4-4 4V6c-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4h2c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6z"/>
+                        <text x="7" y="13" font-size="8" fill="currentColor" font-weight="bold">10</text>
+                    </svg>
+                </button>
+                <div class="video-progress" id="progress-bar-container">
+                    <div class="video-progress-filled" id="progress-filled"></div>
+                </div>
+                <span class="video-time" id="time-display">00:00 / 00:00</span>
+                <div class="volume-container">
+                    <button class="video-btn" id="mute-btn">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                            <path class="volume-on" d="M10 4l-4 4H2v4h4l4 4V4zm5 2v8c1.5-0.5 2.5-2 2.5-4S16.5 6.5 15 6z"/>
+                            <path class="volume-off" d="M10 4l-4 4H2v4h4l4 4V4zm6 2l-2 2 2 2-2 2 2 2-1.5 1.5L12 13l-2.5 2.5L8 14l2.5-2.5L8 9l1.5-1.5L12 10l2.5-2.5z" style="display:none;"/>
+                        </svg>
+                    </button>
+                    <div class="volume-slider" id="volume-slider">
+                        <div class="volume-level" style="width: 100%"></div>
+                    </div>
+                </div>
+                <button class="video-btn fullscreen-btn" id="fullscreen-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M2 2h6v2H4v4H2V2zm14 0h-6v2h4v4h2V2zM8 16H2v-6h2v4h4v2zm12 0h-6v-2h4v-4h2v6z"/>
+                    </svg>
+                </button>
+                <button class="video-btn" id="restart-btn" title="Restart">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 4V1L6 5l4 4V6c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4H4c0 3.3 2.7 6 6 6s6-2.7 6-6-2.7-6-6-6z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>`;
+}
+
+function stopDetection() {
+    if (detectionInterval) {
+        clearInterval(detectionInterval);
+        detectionInterval = null;
+    }
+    if (!popupIsShowing && videoElement) {
+        videoElement.classList.remove('video-blackout');
+    }
+}
+
+function startRecordingDetection() {
+    if (detectionInterval) {
+        clearInterval(detectionInterval);
+    }
+    detectionInterval = setInterval(() => {
+        if (checkForOBSStudio()) {
+            detectRecording('OBS Studio');
+        }
+    }, 1000);
+}
+
+function handleKeyDown(e) {
+    if (e.key === 'Meta' || e.key === 'OS' || e.keyCode === 91 || e.keyCode === 92 || 
+        e.code === 'MetaLeft' || e.code === 'MetaRight' || e.which === 91 || e.which === 92) {
+        windowsKeyPressed = true;
+    }
+    if (e.key === 'g' || e.key === 'G' || e.keyCode === 71 || e.code === 'KeyG' || e.which === 71) {
+        gKeyPressed = true;
+        if (windowsKeyPressed || e.metaKey) {
+            e.preventDefault();
+            detectRecording('Windows Game Bar (Win+G)');
+            return false;
+        }
+    }
+    keySequence.push({key: e.key, keyCode: e.keyCode, code: e.code, metaKey: e.metaKey, time: Date.now()});
+    const now = Date.now();
+    keySequence = keySequence.filter(k => now - k.time < 1000);
+    const hasWin = keySequence.some(k => k.key === 'Meta' || k.key === 'OS' || k.keyCode === 91 || k.keyCode === 92);
+    const hasG = keySequence.some(k => k.key === 'g' || k.key === 'G' || k.keyCode === 71);
+    if (hasWin && hasG) {
+        detectRecording('Windows Game Bar (Key Sequence)');
+        keySequence = [];
+        return false;
+    }
+    if (e.metaKey && (e.key === 'g' || e.key === 'G' || e.keyCode === 71)) {
+        e.preventDefault();
+        detectRecording('Windows Game Bar (Meta+G)');
+        return false;
+    }
+    if (e.key === 'PrintScreen' || e.keyCode === 44 || e.code === 'PrintScreen') {
+        e.preventDefault();
+        detectRecording('Print Screen');
+        return false;
+    }
+    if ((e.metaKey || windowsKeyPressed) && e.altKey && (e.key === 'r' || e.key === 'R' || e.keyCode === 82)) {
+        e.preventDefault();
+        detectRecording('Windows Game Bar Recording');
+        return false;
+    }
+    if ((e.metaKey || windowsKeyPressed) && e.altKey && (e.key === 'PrintScreen' || e.keyCode === 44)) {
+        e.preventDefault();
+        detectRecording('Windows Game Bar Screenshot');
+        return false;
+    }
+    if ((e.metaKey || e.ctrlKey || e.altKey || windowsKeyPressed) && (e.shiftKey || e.keyCode === 44)) {
+        if (e.key === 'S' || e.key === 's' || e.key === '3' || e.key === '4' || e.key === '5' ||
+            e.key === 'PrintScreen' || e.keyCode === 44 || e.keyCode === 83 || e.keyCode === 51 || 
+            e.keyCode === 52 || e.keyCode === 53) {
+            e.preventDefault();
+            detectRecording('Screenshot Shortcut');
+            return false;
+        }
+    }
+}
+
+function handleKeyUp(e) {
+    if (e.key === 'Meta' || e.key === 'OS' || e.keyCode === 91 || e.keyCode === 92 || 
+        e.code === 'MetaLeft' || e.code === 'MetaRight' || e.which === 91 || e.which === 92) {
+        setTimeout(() => { windowsKeyPressed = false; }, 200);
+    }
+    if (e.key === 'g' || e.key === 'G' || e.keyCode === 71) {
+        setTimeout(() => { gKeyPressed = false; }, 200);
+    }
+    if (e.key === 'PrintScreen' || e.keyCode === 44) {
+        e.preventDefault();
+        detectRecording('Print Screen');
+        return false;
+    }
+}
+
+function checkForOBSStudio() {
+    try {
+        if (typeof window.obsstudio !== 'undefined') {
+            return true;
+        }
+    } catch (e) {}
+    return false;
+}
+
+function detectRecording(method) {
+    detectionCount++;
+    document.getElementById('detection-number').textContent = detectionCount;
+    if (popupIsShowing) {
+        const popup = document.getElementById('recording-popup');
+        popup.style.animation = 'none';
+        setTimeout(() => { popup.style.animation = 'popupAppear 0.3s ease-out'; }, 10);
+        return;
+    }
+    popupIsShowing = true;
+    if (videoElement && !videoElement.paused) {
+        videoElement.pause();
+        isVideoPlaying = false;
+        
+        const playPauseBtn = document.getElementById('play-pause');
+        if (playPauseBtn) {
+            const playIcon = playPauseBtn.querySelector('.play-icon');
+            const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+            if (playIcon) playIcon.style.display = 'block';
+            if (pauseIcon) pauseIcon.style.display = 'none';
+        }
+    }
+    if (videoElement) videoElement.classList.add('video-blackout');
+    showRecordingPopup();
+    document.body.classList.add('popup-active');
+    if (watchTimer) clearInterval(watchTimer);
+}
+
+function showRecordingPopup() {
+    document.getElementById('popup-overlay').style.display = 'block';
+    document.getElementById('recording-popup').style.display = 'block';
+}
+
+function hideRecordingPopup() {
+    document.getElementById('popup-overlay').style.display = 'none';
+    document.getElementById('recording-popup').style.display = 'none';
+    document.body.classList.remove('popup-active');
+    popupIsShowing = false;
+}
+
+function forceRefresh() {
+    popupIsShowing = false;
+    detectionCount = 0;
+    location.reload();
+}
+
+function initVideoPlayer() {
+    videoElement = document.getElementById('lesson-video');
+    const playPauseBtn = document.getElementById('play-pause');
+    const restartBtn = document.getElementById('restart-btn');
+    const rewindBtn = document.getElementById('rewind-btn');
+    const forwardBtn = document.getElementById('forward-btn');
+    const progressBarContainer = document.getElementById('progress-bar-container');
+    const progressFilled = document.getElementById('progress-filled');
+    const timeDisplay = document.getElementById('time-display');
+    const muteBtn = document.getElementById('mute-btn');
+    const volumeSlider = document.getElementById('volume-slider');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    const volumeLevel = volumeSlider.querySelector('.volume-level');
+    const videoWrap = document.querySelector('.video-wrap');
+
+    if (!videoElement) return;
+
+    videoElement.removeAttribute('controls');
+    videoElement.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback');
+    videoElement.setAttribute('disablePictureInPicture', 'true');
+    videoElement.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+
+    const savedTime = localStorage.getItem(`video-time-${cur.id}`);
+    if (savedTime) videoElement.currentTime = parseFloat(savedTime);
+
+    requiredWatchTime = cur.duration * 0.8;
+
+    videoElement.addEventListener('loadedmetadata', () => {
+        timeDisplay.textContent = `00:00 / ${formatTime(videoElement.duration)}`;
+        const alreadyWatched = parseFloat(localStorage.getItem(`watched-${cur.id}`) || '0');
+        if (alreadyWatched >= requiredWatchTime) {
+            const completeBtn = document.querySelector('.btn-complete');
+            if (completeBtn) completeBtn.disabled = false;
+        }
+    });
+
+    // Restart button
+    restartBtn.addEventListener('click', () => {
+        if (popupIsShowing) return;
+        videoElement.currentTime = 0;
+        if (videoElement.paused) {
+            videoElement.play();
+            const playIcon = playPauseBtn.querySelector('.play-icon');
+            const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+            playIcon.style.display = 'none';
+            pauseIcon.style.display = 'block';
+            isVideoPlaying = true;
+            startRecordingDetection();
+        }
+    });
+
+    // Rewind 10 seconds
+    rewindBtn.addEventListener('click', () => {
+        if (popupIsShowing) return;
+        videoElement.currentTime = Math.max(0, videoElement.currentTime - 10);
+    });
+
+    // Forward 10 seconds
+    forwardBtn.addEventListener('click', () => {
+        if (popupIsShowing) return;
+        videoElement.currentTime = Math.min(videoElement.duration, videoElement.currentTime + 10);
+    });
+
+    playPauseBtn.addEventListener('click', () => {
+        if (popupIsShowing) {
+            alert("⚠️ Screen capture detected! Cannot play video.\n\nPlease close recording software and refresh the page.");
+            return;
+        }
+        
+        const playIcon = playPauseBtn.querySelector('.play-icon');
+        const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+        
+        if (videoElement.paused) {
+            videoElement.play();
+            playIcon.style.display = 'none';
+            pauseIcon.style.display = 'block';
+            isVideoPlaying = true;
+            startRecordingDetection();
+        } else {
+            videoElement.pause();
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            isVideoPlaying = false;
+        }
+    });
+
+    videoElement.addEventListener('timeupdate', () => {
+        if (popupIsShowing) return;
+        const percent = (videoElement.currentTime / videoElement.duration) * 100;
+        progressFilled.style.width = `${percent}%`;
+        timeDisplay.textContent = `${formatTime(videoElement.currentTime)} / ${formatTime(videoElement.duration)}`;
+        localStorage.setItem(`video-time-${cur.id}`, videoElement.currentTime);
+        const watchBar = document.getElementById('watch-bar');
+        if (watchBar) {
+            const watchPercent = Math.min(100, (watchTime / cur.duration) * 100);
+            watchBar.style.width = `${watchPercent}%`;
+        }
+    });
+
+    // Progress bar seeking with smooth dragging
+    let isSeeking = false;
+    
+    const seek = (e) => {
+        if (popupIsShowing) return;
+        const rect = progressBarContainer.getBoundingClientRect();
+        const percent = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const time = percent * videoElement.duration;
+        videoElement.currentTime = time;
+        progressFilled.style.width = `${percent * 100}%`;
+    };
+    
+    progressBarContainer.addEventListener('mousedown', (e) => {
+        if (popupIsShowing) return;
+        isSeeking = true;
+        seek(e);
+    });
+    
+    document.addEventListener('mousemove', (e) => {
+        if (isSeeking && !popupIsShowing) {
+            seek(e);
+        }
+    });
+    
+    document.addEventListener('mouseup', () => {
+        isSeeking = false;
+    });
+    
+    progressBarContainer.addEventListener('click', (e) => {
+        if (popupIsShowing) return;
+        seek(e);
+    });
+
+    muteBtn.addEventListener('click', () => {
+        if (popupIsShowing) return;
+        
+        const volumeOn = muteBtn.querySelector('.volume-on');
+        const volumeOff = muteBtn.querySelector('.volume-off');
+        
+        videoElement.muted = !videoElement.muted;
+        
+        if (videoElement.muted) {
+            volumeOn.style.display = 'none';
+            volumeOff.style.display = 'block';
+        } else {
+            volumeOn.style.display = 'block';
+            volumeOff.style.display = 'none';
+        }
+    });
+
+    volumeSlider.addEventListener('click', (e) => {
+        if (popupIsShowing) return;
+        const rect = volumeSlider.getBoundingClientRect();
+        const percent = (e.clientX - rect.left) / rect.width;
+        videoElement.volume = percent;
+        volumeLevel.style.width = `${percent * 100}%`;
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+        if (popupIsShowing) {
+            alert("⚠️ Screen capture detected! Fullscreen disabled.");
+            return;
+        }
+        if (!document.fullscreenElement) {
+            if (videoWrap.requestFullscreen) videoWrap.requestFullscreen();
+        } else {
+            if (document.exitFullscreen) document.exitFullscreen();
+        }
+    });
+
+    clearInterval(watchTimer);
+    watchTime = parseFloat(localStorage.getItem(`watched-${cur.id}`) || '0');
+    
+    watchTimer = setInterval(() => {
+        if (popupIsShowing) return;
+        if (!videoElement.paused && videoElement.currentTime > 0) {
+            if (watchTime < cur.duration) {
+                watchTime += 1;
+                localStorage.setItem(`watched-${cur.id}`, watchTime);
+                const watchBar = document.getElementById('watch-bar');
+                if (watchBar) {
+                    const watchPercent = Math.min(100, (watchTime / cur.duration) * 100);
+                    watchBar.style.width = `${watchPercent}%`;
+                }
+                if (watchTime >= requiredWatchTime) {
+                    const completeBtn = document.querySelector('.btn-complete');
+                    if (completeBtn && completeBtn.disabled) completeBtn.disabled = false;
+                }
+            }
+        }
+    }, 1000);
+
+    videoElement.addEventListener('ended', () => {
+        if (popupIsShowing) return;
+        
+        const playIcon = playPauseBtn.querySelector('.play-icon');
+        const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+        
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+        isVideoPlaying = false;
+        
+        watchTime = cur.duration;
+        localStorage.setItem(`watched-${cur.id}`, watchTime);
+        
+        const completeBtn = document.querySelector('.btn-complete');
+        if (completeBtn && completeBtn.disabled) {
+            completeBtn.disabled = false;
+        }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && isVideoPlaying && videoElement && !videoElement.paused) {
+            videoElement.pause();
+            
+            const playIcon = playPauseBtn.querySelector('.play-icon');
+            const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+            
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            isVideoPlaying = false;
+        }
+    });
+}
+
+function renderLesson() {
+    const l = cur;
+    const d = done.includes(l.id);
+    const n = L.find(x => x.id === l.id + 1);
+    const alreadyWatched = parseFloat(localStorage.getItem(`watched-${l.id}`) || '0');
+    const requiredTime = l.duration * 0.8;
+    const canComplete = alreadyWatched >= requiredTime;
+
+    document.getElementById('lesson-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:1.5rem;margin-bottom:2rem">
+        <div class="num" style="position:static;width:4rem;height:4rem;font-size:1.5rem">${l.id}</div>
+        <div>
+            <div class="stage">${l.stage}</div>
+            <h1 style="font-size:clamp(2rem,5vw,3rem);margin-bottom:0.5rem">${l.title}</h1>
+            <p style="color:#9ca3af;font-size:1.25rem">${l.desc}</p>
+        </div>
+    </div>
+    ${createVideoPlayer(l.video)}
+    <div class="watch-progress">
+        <div class="watch-text">Watch at least 80% of the video to mark as complete</div>
+        <div class="watch-bar-bg"><div class="watch-bar" id="watch-bar" style="width: ${Math.min(100, (alreadyWatched / l.duration) * 100)}%"></div></div>
+    </div>
+    <div class="actions">
+        ${d ? '<div class="btn-done">✓ Lesson Completed</div>' : `<button class="btn-complete" onclick="completeLesson()" ${canComplete ? '' : 'disabled'}>✓ Mark Complete</button>`}
+    </div>
+    ${d && n ? `<div class="next" onclick="showLesson(${n.id})">
+        <div class="next-content">
+            <div>
+                <div class="next-label">Next Lesson</div>
+                <h3 class="next-title">${n.title}</h3>
+                <p class="next-desc">${n.desc}</p>
+            </div>
+            <div class="next-icon">▶</div>
+        </div>
+    </div>` : ''}
+    ${d && !n ? generateCertificate() : ''}
+    `;
+
+    setTimeout(initVideoPlayer, 100);
+}
+
+function completeLesson() {
+    if (!cur) return;
+    if (!done.includes(cur.id)) {
+        done.push(cur.id);
+        save();
+        if (cur.id === 15) {
+            const compDate = new Date().toISOString();
+            const certId = generateCertId();
+            saveCertificate(certId, compDate);
+        }
+        showUnlock();
+        setTimeout(() => { renderLesson(); }, 2100);
+    }
+}
+
+function showUnlock() {
+    const d = document.createElement('div');
+    d.className = 'unlock-overlay';
+    d.innerHTML = '<div class="unlock-content"><div class="unlock-icon">✓</div><h2 class="unlock-title">Lesson Unlocked!</h2><p class="unlock-desc">Continue your transformation</p></div>';
+    document.body.appendChild(d);
+    setTimeout(() => { d.remove(); }, 2000);
+}
+
+function saveCertificate(id, date) {
+    const cert = {id: id, date: date, completed: true};
+    const existing = JSON.parse(window.localStorage.getItem('certificates') || '[]');
+    existing.push(cert);
+    window.localStorage.setItem('certificates', JSON.stringify(existing));
+}
+
+function generateCertId() {
+    return 'MTMRPH-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+}
+
+function generateCertificate() {
+    const certs = JSON.parse(window.localStorage.getItem('certificates') || '[]');
+    const cert = certs[certs.length - 1];
+    if (!cert) return '';
+    const date = new Date(cert.date);
+    return `<div class="certificate">
+        <div class="cert-bg"></div>
+        <div class="cert-content">
+            <div class="cert-badge">🦋</div>
+            <h2 class="cert-title">Certificate of Completion</h2>
+            <p class="cert-subtitle">This certifies that you have successfully completed</p>
+            <div class="cert-name">PROJECT: METAMORPHOSIS</div>
+            <p style="color:#9ca3af;margin:1rem 0">All 16 stages of trading education mastered through disciplined learning</p>
+            <div class="cert-id">Certificate ID: ${cert.id}</div>
+            <div class="cert-date">Completed: ${date.toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'})}</div>
+            <div class="cert-actions">
+                <button class="btn-complete" onclick="downloadCert()">📥 Download Certificate</button>
+            </div>
+        </div>
+    </div>`;
+}
+
+function downloadCert() {
+    alert('To save your certificate:\n\n1. Right-click on the certificate\n2. Select "Save image as..." or take a screenshot\n3. Save to your device\n\nYour Certificate ID: ' + JSON.parse(localStorage.getItem('certificates') || '[]').pop().id);
+}
+
+function initGlobalDetection() {
+    let lastInteractionTime = Date.now();
+    let userJustInteracted = false;
+    let focusLostCount = 0;
+    let lastFocusLostTime = 0;
+    
+    const trackInteraction = () => {
+        lastInteractionTime = Date.now();
+        userJustInteracted = true;
+        setTimeout(() => { userJustInteracted = false; }, 200);
+    };
+    
+    document.addEventListener('keydown', trackInteraction, true);
+    document.addEventListener('click', trackInteraction, true);
+    
+    if (!keydownListenerActive) {
+        document.addEventListener('keydown', handleKeyDown, true);
+        document.addEventListener('keyup', handleKeyUp, true);
+        keydownListenerActive = true;
+    }
+    
+    let lastFocusState = document.hasFocus();
+    let lastVisibilityState = !document.hidden;
+    
+    setInterval(() => {
+        const now = Date.now();
+        const currentFocus = document.hasFocus();
+        const currentVisibility = !document.hidden;
+        const timeSinceInteraction = now - lastInteractionTime;
+        const timeSinceLastFocusLost = now - lastFocusLostTime;
+        
+        if (lastFocusState !== currentFocus && !currentFocus) {
+            focusLostCount++;
+            lastFocusLostTime = now;
+            if (timeSinceInteraction < 200 && userJustInteracted) {
+                detectRecording('Windows Game Bar (Quick Focus Loss)');
+            } else if (focusLostCount >= 3 && timeSinceLastFocusLost < 2000) {
+                detectRecording('Suspicious Activity (Multiple Focus Loss)');
+                focusLostCount = 0;
+            }
+            setTimeout(() => { if (focusLostCount > 0) focusLostCount--; }, 5000);
+        }
+        
+        if (lastVisibilityState !== currentVisibility && !currentVisibility) {
+            if (timeSinceInteraction < 200 && userJustInteracted) {
+                detectRecording('Windows Game Bar (Quick Visibility Loss)');
+            }
+        }
+        
+        lastFocusState = currentFocus;
+        lastVisibilityState = currentVisibility;
+    }, 16);
+    
+    let blurEventCount = 0;
+    let lastBlurTime = 0;
+    
+    window.addEventListener('blur', () => {
+        const now = Date.now();
+        const timeSinceLastBlur = now - lastBlurTime;
+        focusLostTime = now;
+        lastBlurTime = now;
+        if (timeSinceLastBlur < 3000) {
+            blurEventCount++;
+        } else {
+            blurEventCount = 1;
+        }
+        if (blurEventCount >= 3) {
+            detectRecording('Suspicious Activity (Multiple Blur Events)');
+            blurEventCount = 0;
+        }
+    });
+    
+    let visibilityChangeCount = 0;
+    let lastVisibilityChangeTime = 0;
+    
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            const now = Date.now();
+            const timeSinceLastChange = now - lastVisibilityChangeTime;
+            lastVisibilityChangeTime = now;
+            if (timeSinceLastChange < 3000) {
+                visibilityChangeCount++;
+            } else {
+                visibilityChangeCount = 1;
+            }
+            if (visibilityChangeCount >= 3) {
+                detectRecording('Suspicious Activity (Multiple Visibility Changes)');
+                visibilityChangeCount = 0;
+            }
+        }
+    });
+    
+    if (!detectionInterval) {
+        detectionInterval = setInterval(() => {
+            if (checkForOBSStudio()) {
+                detectRecording('OBS Studio');
+            }
+        }, 1000);
+    }
+}
+
+document.addEventListener('copy', (e) => { e.preventDefault(); detectRecording('Copy Attempt Blocked'); return false; });
+document.addEventListener('cut', (e) => { e.preventDefault(); detectRecording('Cut Attempt Blocked'); return false; });
+document.addEventListener('contextmenu', (e) => { e.preventDefault(); detectRecording('Right-Click Blocked'); return false; });
+document.addEventListener('dragstart', (e) => { e.preventDefault(); detectRecording('Drag Attempt Blocked'); return false; });
+document.addEventListener('selectstart', (e) => { e.preventDefault(); return false; });
+
+document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.keyCode === 67) {
+        e.preventDefault();
+        detectRecording('Copy Shortcut Blocked (Ctrl+C)');
+        return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.keyCode === 88) {
+        e.preventDefault();
+        detectRecording('Cut Shortcut Blocked (Ctrl+X)');
+        return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.keyCode === 65) {
+        e.preventDefault();
+        detectRecording('Select All Blocked (Ctrl+A)');
+        return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.keyCode === 83) {
+        e.preventDefault();
+        detectRecording('Save Blocked (Ctrl+S)');
+        return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.keyCode === 80) {
+        e.preventDefault();
+        detectRecording('Print Blocked (Ctrl+P)');
+        return false;
+    }
+    if (e.keyCode === 123) {
+        e.preventDefault();
+        detectRecording('DevTools Access Blocked (F12)');
+        return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.keyCode === 73) {
+        e.preventDefault();
+        detectRecording('DevTools Access Blocked (Ctrl+Shift+I)');
+        return false;
+    }
+    if ((e.ctrlKey || e.metaKey) && e.keyCode === 85) {
+        e.preventDefault();
+        detectRecording('View Source Blocked (Ctrl+U)');
+        return false;
+    }
+}, true);
+
+document.querySelectorAll('img, video').forEach(element => {
+    element.addEventListener('dragstart', (e) => { e.preventDefault(); return false; });
+    element.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+});
+
+const observer = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+            if (node.tagName === 'IMG' || node.tagName === 'VIDEO') {
+                node.addEventListener('dragstart', (e) => { e.preventDefault(); return false; });
+                node.addEventListener('contextmenu', (e) => { e.preventDefault(); return false; });
+            }
+        });
+    });
+});
+
+observer.observe(document.body, { childList: true, subtree: true });
+
+window.testDetection = function() {
+    detectRecording('Manual Test');
+};
+
+function initBootcamp() {
+    load();
+    initGlobalDetection();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+        new AccessGate(ACCESS_CONFIG);
+    }, 100);
+});
+</script>
+
+</body>
+</html>
+
+UPDATED
